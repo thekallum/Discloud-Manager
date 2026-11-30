@@ -60,7 +60,7 @@ Este projeto foi desenvolvido utilizando as seguintes tecnologias:
 
 * **Linguagem:** [Python 3.10+](https://www.python.org/)
 * **Framework:** [Discord.py 2.0+](https://discordpy.readthedocs.io/)
-* **API:** [Discloud Python](https://github.com/discloud/python-discloud-status)
+* **API:** [Discloud API](https://docs.discloud.com/api-and-sdks/api-overview)
 * **Hospedagem:** Compatível com Discloud, Render, Railway, etc.
 
 ---
@@ -307,7 +307,15 @@ Contribuições são sempre bem-vindas! Se você tem uma ideia de melhoria:
 
 ## 📝 Changelog
 
-### v1.0.0 (Atual)
+### v2.0.0 (Atual)
+- 🔄 **Migração para a Discloud API v2:** Substituição do wrapper `discloud` (`python-discloud-status`) por cliente assíncrono nativo com `aiohttp` consumindo diretamente `https://api.discloud.app/v2`
+- 🛡️ **Novo sistema de Equipes (Teams):** Aba **Mods** atualizada para a API de Projetos e Equipes (`/v2/projects` e `/v2/teams`) com suporte aos cargos `admin`, `developer` e `viewer`, protegendo o dono (`owner`) contra edição ou remoção
+- 🚀 **Suporte a Projetos no `/upload`:** Adicionado parâmetro opcional `project_id` para vincular novas aplicações a um projeto já no envio
+- ✏️ **Edição parcial de perfil:** Atualização de nome e avatar via `PUT /v2/app/{appID}/profile` enviando apenas o campo alterado
+- 📜 **Melhorias em Logs e Deploys:** Normalização automática da URL do terminal, exibição dos logs retornados pela API em falhas de `/upload` e `/commit`, e suporte a datas ISO 8601 com precisão de nanossegundos
+- 🐛 **Correções de estabilidade:** Reconstrução atômica da `DashboardView` com `custom_id` fixos e `asyncio.Lock` (eliminando avisos de `unknown view`) e correção nas requisições `PUT` de controle (`start`, `stop` e `restart`)
+
+### v1.0.0
 - ✨ Painel interativo completo
 - 📊 Monitoramento de recursos em tempo real
 - 🎮 Controles da aplicação (start/stop/restart)
@@ -316,8 +324,6 @@ Contribuições são sempre bem-vindas! Se você tem uma ideia de melhoria:
 - 🛡️ Sistema de moderadores
 - 📦 Upload e commit de aplicações
 - 🎨 Design moderno com emojis customizados
-
----
 
 ## <a id="licenca"></a> ⚖️ Licença
 
